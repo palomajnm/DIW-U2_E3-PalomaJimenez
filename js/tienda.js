@@ -62,11 +62,43 @@ document.querySelectorAll('.filtro').forEach(function (f) {
 
 document.getElementById('confirmar').addEventListener('click', function () {
   var ok = true;
-  ['email', 'cp'].forEach(function (id) { document.getElementById(id).classList.remove('error'); });
+  var errores = {
+    email: document.getElementById('error-email'),
+    cp: document.getElementById('error-cp'),
+    privacidad: document.getElementById('error-privacidad')
+  };
+
+  ['email', 'cp'].forEach(function (id) {
+    var campo = document.getElementById(id);
+    campo.classList.remove('error');
+    campo.removeAttribute('aria-invalid');
+    errores[id].textContent = '';
+  });
+  var privacidad = document.getElementById('privacidad');
+  privacidad.removeAttribute('aria-invalid');
+  errores.privacidad.textContent = '';
+
   var email = document.getElementById('email');
   var cp = document.getElementById('cp');
-  if (email.value.indexOf('@') < 0) { email.classList.add('error'); ok = false; }
-  if (!/^\d{5}$/.test(cp.value)) { cp.classList.add('error'); ok = false; }
-  if (!document.getElementById('privacidad').checked) ok = false;
-  if (ok) avisar('Pedido confirmado. Gracias.');
+
+  if (email.value.trim() === '' || email.value.indexOf('@') < 0 || email.value.indexOf('.') < 0) {
+    email.classList.add('error');
+    email.setAttribute('aria-invalid', 'true');
+    errores.email.textContent = 'Error: introduce un correo electrónico válido (ejemplo: nombre@dominio.com).';
+    ok = false;
+  }
+  if (!/^\d{5}$/.test(cp.value.trim())) {
+    cp.classList.add('error');
+    cp.setAttribute('aria-invalid', 'true');
+    errores.cp.textContent = 'Error: el código postal debe tener exactamente 5 dígitos (ejemplo: 13001).';
+    ok = false;
+  }
+  if (!privacidad.checked) {
+    privacidad.setAttribute('aria-invalid', 'true');
+    errores.privacidad.textContent = 'Error: debes aceptar la política de privacidad para finalizar el pedido.';
+    ok = false;
+  }
+  if (ok) {
+    avisar('Pedido confirmado. Gracias.');
+  }
 });
