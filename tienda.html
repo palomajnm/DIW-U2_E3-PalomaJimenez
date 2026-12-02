@@ -79,12 +79,21 @@
 
   <div class="registro">
     <h4>Crea tu cuenta para finalizar el pedido</h4>
+    <!--Cambio 3.3.1, 3.3.3-->
     <form id="form-registro" novalidate>
       <input type="text" id="nombre" placeholder="Nombre y apellidos">
-      <input type="text" id="email" placeholder="Correo electrónico *">
-      <input type="text" id="cp" placeholder="Código postal *">
-      <input type="checkbox" id="privacidad"> Acepto la política de privacidad
-      <!--Cambio 2.1.1-->
+      
+      <input type="text" id="email" placeholder="Correo electrónico *" aria-describedby="error-email">
+      <span class="mensaje-error" id="error-email"></span>
+
+      <input type="text" id="cp" placeholder="Código postal *" aria-describedby="error-cp">
+      <span class="mensaje-error" id="error-cp"></span>
+
+      <div class="campo-check">
+        <input type="checkbox" id="privacidad" aria-describedby="error-privacidad"> Acepto la política de privacidad
+        <span class="mensaje-error" id="error-privacidad"></span>
+      </div>
+
       <button type="button" class="boton" id="confirmar">Confirmar pedido</button>
     </form>
   </div>
