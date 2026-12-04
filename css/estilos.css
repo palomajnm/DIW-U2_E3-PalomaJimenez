@@ -1,6 +1,8 @@
 /* Tostadero Alcor · hoja de estilos de la agencia anterior */
 * { box-sizing: border-box; }
 :focus-visible { outline: 3px solid #3B2A20; outline-offset: 2px; }
+.saltar-contenido { position: absolute; left: -9999px; top: 0; background: #3B2A20; color: #FFFFFF; padding: 10px 16px; z-index: 1000; text-decoration: none; font-weight: bold; }
+.saltar-contenido:focus { left: 10px; top: 10px; }
 
 body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F7F1E8; color: #3B2A20; font-size: 16px; }
 a { color: #8A5A2B; }
@@ -13,6 +15,8 @@ a { color: #8A5A2B; }
 
 .portada { padding: 56px 32px; text-align: center; }
 .titular { font-size: 34px; font-weight: bold; margin-bottom: 12px; }
+h1.titular { margin: 0 0 12px; }
+.bloque h2, .producto h2, .carrito h2, .registro h2 { font-size: 1.15rem; margin: 10px 0 6px; }
 .subtitulo { color: #6B5B4E; max-width: 640px; margin: 0 auto 24px; }
 
 /*Cambio 2.1.1 → quitar bordes a los botones*/
